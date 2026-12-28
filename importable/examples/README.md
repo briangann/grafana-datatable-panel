@@ -1,11 +1,12 @@
 # DataTable Panel — Example Dashboards
 
-Six sets of importable Grafana dashboards showcasing the major features of the [briangann-datatable-panel](https://github.com/briangann/grafana-datatable-panel) plugin.
+Six sets of importable Grafana dashboards showcasing the major features of the
+[briangann-datatable-panel](https://github.com/briangann/grafana-datatable-panel) plugin.
 
 ## Sets
 
 | # | Set | Datasource | Key features |
-|---|-----|-----------|-------------|
+| --- | ----- | ----------- | ------------- |
 | [01](./01-service-health/) | Service Health | TestData | Row/cell/RowColumn coloring, clickthrough → detail, hidden columns, template vars |
 | [02](./02-server-metrics/) | Server Metrics | TestData | Per-column thresholds, row numbers, pagination, clickthrough |
 | [03](./03-space-launches/) | Space Launches | Infinity | Inline JSON, value mappings, external clickthrough URLs |

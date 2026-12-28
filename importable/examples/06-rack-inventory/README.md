@@ -4,7 +4,8 @@ Demonstrates device type icons via value mappings, monitoring status row colorin
 
 ## What this showcases
 
-- **Device type value mappings** — type codes mapped to icons: 🔀 Switch, 🔁 Router, 🔌 Patch Panel, ⚡ UPS, 🖥️ Server, 🔋 PDU, 📡 Access Point
+- **Device type value mappings** — type codes mapped to icons: 🔀 Switch, 🔁 Router, 🔌 Patch Panel, ⚡ UPS,
+  🖥️ Server, 🔋 PDU, 📡 Access Point
 - **Row coloring by monitoring status** — Monitored=green, Unmonitored=orange, Offline=red
 - **Null handling** — devices without an IP (patch panels, PDUs) display "-" via `emptyDataText`
 - **Management URL clickthrough** — click a device name to open its management interface

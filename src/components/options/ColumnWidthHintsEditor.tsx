@@ -1,6 +1,6 @@
 import { SelectableValue, StandardEditorProps } from '@grafana/data';
 import { Box, Button, IconButton, InlineField, Input, Select, Stack } from '@grafana/ui';
-import React, { FormEvent, useMemo } from 'react';
+import React, { ChangeEvent, useMemo } from 'react';
 import { getDataFrameFields } from 'data/transformations';
 import { ColumnWidthHint } from 'types';
 
@@ -37,7 +37,7 @@ export function ColumnWidthHints(props: StandardEditorProps<ColumnWidthHint[]>) 
     onChange(newWidths);
   }
 
-  function handleWidthChange(event: FormEvent<HTMLInputElement>, selectIndex: number) {
+  function handleWidthChange(event: ChangeEvent<HTMLInputElement>, selectIndex: number) {
     const target = event.target as HTMLInputElement;
     const newWidths = value.map((item: ColumnWidthHint, index: number) => {
       if (index === selectIndex) {

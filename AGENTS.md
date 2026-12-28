@@ -1,7 +1,7 @@
 # AGENTS.md - Datatable Panel Plugin
 
 Grafana panel plugin (`briangann-datatable-panel`) that renders query results with
-[DataTables.net](http://www.datatables.net). Targets Grafana 12.3+. Frontend-only plugin (no backend / no `Magefile.go`).
+[DataTables.net](http://www.datatables.net). Targets Grafana 12.4+. Frontend-only plugin (no backend / no `Magefile.go`).
 
 Package manager is `pnpm` (see `packageManager` field in `package.json`). Node >= 24 (`.nvmrc` pins the version).
 

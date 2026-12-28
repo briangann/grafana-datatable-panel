@@ -1,6 +1,7 @@
 # Example Set 03 — Space Launches
 
-Demonstrates the Infinity datasource with inline JSON, value mappings, external clickthrough URLs, and search across all columns.
+Demonstrates the Infinity datasource with inline JSON, value mappings, external clickthrough URLs,
+and search across all columns.
 
 ## What this showcases
 

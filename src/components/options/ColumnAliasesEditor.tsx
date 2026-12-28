@@ -1,6 +1,6 @@
 import { SelectableValue, StandardEditorProps } from '@grafana/data';
 import { Box, Button, IconButton, InlineField, Input, Select, Stack } from '@grafana/ui';
-import React, { FormEvent, useMemo } from 'react';
+import React, { ChangeEvent, useMemo } from 'react';
 import { getDataFrameFields } from 'data/transformations';
 import { ColumnAliasField } from 'types';
 
@@ -36,7 +36,7 @@ export function ColumnAliasesEditor(props: StandardEditorProps<ColumnAliasField[
     onChange(newAliases);
   }
 
-  function handleAliasChange(event: FormEvent<HTMLInputElement>, selectIndex: number) {
+  function handleAliasChange(event: ChangeEvent<HTMLInputElement>, selectIndex: number) {
     const target = event.target as HTMLInputElement;
     const newAliases = value.map((alias: ColumnAliasField, index: number) => {
       if (index === selectIndex) {
