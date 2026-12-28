@@ -145,8 +145,8 @@ The CI workflow (`ci.yml`) is an inline workflow (not a reusable workflow call) 
 
 1. **build** — pnpm install, typecheck, lint, unit tests, production build, plugin signing, packaging, and validation.
    Conditionally builds/tests Go backend if `Magefile.go` exists (this plugin has no backend).
-2. **resolve-versions** — uses `grafana/plugin-actions/e2e-version` to resolve the Grafana image matrix (skips
-   `grafana-dev`; includes the React 19 preview image).
+2. **resolve-versions** — uses `grafana/plugin-actions/e2e-version` to resolve the Grafana image matrix from
+   `grafanaDependency` (passed explicitly as `>=12.4.0`), capped at two images; skips the nightly image.
 3. **playwright-tests** — runs Playwright e2e tests against each resolved Grafana version in a Docker Compose
    environment. Uploads test reports as artifacts.
 

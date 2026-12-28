@@ -24,14 +24,23 @@ jobs:
       contents: write # new line
       attestations: write # new line
     steps:
-      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0  # actions/checkout v7.0.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # actions/checkout v7.0.1
         with:
           persist-credentials: false
-      - uses: grafana/plugin-actions/build-plugin@8b12a2d6fa5fc0939a6bf75905453d4b505ef29a # build-plugin/v1.2.0
+      - id: build
+        uses: grafana/plugin-actions/build-plugin@c3f4712fa484da9fd098b1dff7a0c2815aff1bb4 # build-plugin/v3.0.0
         with:
           # see https://grafana.com/developers/plugin-tools/publish-a-plugin/sign-a-plugin#generate-an-access-policy-token to generate it
           # save the value in your repository secrets
           policy_token: ${{ secrets.GRAFANA_ACCESS_POLICY_TOKEN }}
           # creates a signed build provenance attestation to verify the authenticity of the plugin build
           attestation: true
-          node-version: 24
+          node-version: '26'
+
+      - name: Validate signed plugin package
+        run: |
+          docker run --pull=always \
+            -v "$PWD/${ARCHIVE}:/archive.zip" \
+            grafana/plugin-validator-cli:v0.57.9 /archive.zip
+        env:
+          ARCHIVE: ${{ steps.build.outputs.archive }}
