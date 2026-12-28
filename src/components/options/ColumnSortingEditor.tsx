@@ -1,6 +1,6 @@
 import { SelectableValue, StandardEditorProps } from '@grafana/data';
 import { Box, Button, IconButton, InlineField, Input, Select, Stack } from '@grafana/ui';
-import React, { FormEvent } from 'react';
+import React, { ChangeEvent } from 'react';
 import { ColumnSorting, ColumnSortingOptions } from 'types';
 
 function getSortingValue(item: string): ColumnSortingOptions {
@@ -19,7 +19,7 @@ export function ColumnSortingEditor(props: StandardEditorProps<ColumnSorting[]>)
     onChange([...value.slice(0, index), ...value.slice(index + 1)]);
   }
 
-  function handleIndexChange(event: FormEvent<HTMLInputElement>, selectIndex: number) {
+  function handleIndexChange(event: ChangeEvent<HTMLInputElement>, selectIndex: number) {
     const target = event.target as HTMLInputElement;
     const newSorting = value.map((item: ColumnSorting, itemIndex: number) => {
       if (itemIndex === selectIndex) {

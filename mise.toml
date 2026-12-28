@@ -1,2 +1,2 @@
 [tools]
-node = { version = "24.16.0", postinstall = "corepack enable" }
+node = { version = "26.15.1", postinstall = "corepack enable" }

@@ -1,7 +1,7 @@
 # AGENTS.md - Datatable Panel Plugin
 
 Grafana panel plugin (`briangann-datatable-panel`) that renders query results with
-[DataTables.net](http://www.datatables.net). Targets Grafana 12.3+. Frontend-only plugin (no backend / no `Magefile.go`).
+[DataTables.net](http://www.datatables.net). Targets Grafana 12.4+. Frontend-only plugin (no backend / no `Magefile.go`).
 
 Package manager is `pnpm` (see `packageManager` field in `package.json`). Node >= 24 (`.nvmrc` pins the version).
 
@@ -15,6 +15,8 @@ Build, lint, test:
 - `pnpm run lint` / `pnpm run lint:fix` — ESLint (+ Prettier on `:fix`).
 - `pnpm run test` — Jest watch mode (only changed files).
 - `pnpm run test:ci` — full Jest run used in CI (`--passWithNoTests --maxWorkers 4`, coverage on).
+- `pnpm run bench` — informational benchmarks (`scripts/**/*.bench.ts`); excluded from the jest test run
+  and never asserts on timing — correctness belongs in the unit tests.
 - Run a single Jest test file: `pnpm exec jest src/data/columns/columnStyles.test.ts`.
 - Run a single test by name: `pnpm exec jest -t "partial test name"`.
 - `pnpm run spellcheck` — cspell.
@@ -145,8 +147,8 @@ The CI workflow (`ci.yml`) is an inline workflow (not a reusable workflow call) 
 
 1. **build** — pnpm install, typecheck, lint, unit tests, production build, plugin signing, packaging, and validation.
    Conditionally builds/tests Go backend if `Magefile.go` exists (this plugin has no backend).
-2. **resolve-versions** — uses `grafana/plugin-actions/e2e-version` to resolve the Grafana image matrix (skips
-   `grafana-dev`; includes the React 19 preview image).
+2. **resolve-versions** — uses `grafana/plugin-actions/e2e-version` to resolve the Grafana image matrix from
+   `grafanaDependency` (passed explicitly as `>=12.4.0`), capped at two images; skips the nightly image.
 3. **playwright-tests** — runs Playwright e2e tests against each resolved Grafana version in a Docker Compose
    environment. Uploads test reports as artifacts.
 

@@ -15,7 +15,7 @@ All notable changes to this project will be documented in this file. This projec
 - **Clickthrough URLs now resolve Grafana dashboard variables** — Variables like `$host`, `${var}`, and `[[var]]` are
   substituted in clickthrough URLs, matching the behavior of built-in data links. Plugin macros (`$__cell`, `$__from`,
   etc.) are applied first.
-- **Minimum Grafana version is now 12.3.0** — Required for Grafana 13 / React 19 compatibility.
+- **Minimum Grafana version is now 12.4.0** — Required for Grafana 13 / React 19 compatibility.
 - **Plugin loads significantly faster** — Bundle size reduced from 1.13 MB to 445 KB (60% smaller).
 
 ### Bug Fixes
@@ -45,6 +45,46 @@ All notable changes to this project will be documented in this file. This projec
 - **Hidden column style had no effect** — Configuring a column style with `activeStyle: hidden` now correctly
   removes the column from the rendered table. The `visible: false` flag was being set internally but never
   propagated to the DataTables column definition.
+
+### Changed
+
+- **Replaced the flaky cellColors timing benchmark with a deterministic equivalence test** — the "single scan
+  faster than two separate scans" assertion compared two single-sample timings and inverted on shared CI
+  runners under coverage instrumentation. `GetColorAndIndexForValue` is now verified against the separate
+  color/index scans across the whole value range (defined and empty threshold lists), and the speed
+  comparison moved to an informational `pnpm bench` script (`scripts/bench/*.bench.ts`, excluded from the
+  jest run, never asserts).
+
+### Dependencies
+
+- **Updated `.nvmrc` to Node 26** — Local development now targets Node 26 (engines remain `>=24`).
+- **Safe patch/minor dependency updates** — Bumped within existing majors only: `jszip` 3.10.2, `uuid` 14.0.3,
+  `tslib` 2.9.1, `pdfmake` 0.3.16, `webpack` 5.114.4, `@swc/core` 1.16.32, `@swc/helpers` 0.5.24, `semver` 7.8.6,
+  `eslint` 9.39.5, `@typescript-eslint/*` 8.77.0, `@playwright/test` 1.66.1, `markdownlint-cli2` 0.25.0,
+  `@grafana/plugin-meta-extractor` 0.14.1, and type packages `@types/node` 26.6.12, `@types/lodash` 4.17.28,
+  `@types/react` 18.3.33, `@types/pdfmake` 0.3.6. Major-version upgrades (Grafana 13, DataTables 3, React 19,
+  ESLint 10, Prettier 3, TypeScript 7) are intentionally left for separate work.
+- **Testing and tooling upgrades aligned with briangann-gauge-panel** — `@testing-library/react` 16.3.3,
+  `@testing-library/jest-dom` 8.0.0, explicit `@testing-library/dom` 10.4.2, `typescript` 5.9.3,
+  `@grafana/eslint-config` ^10.0.3, and `eslint-config-prettier` ^10.2.0.
+- **Lint tooling majors** — `@stylistic/eslint-plugin` 6.1.1 and `eslint-plugin-jsdoc` 62.9.0, verified against the
+  shared scaffold eslint base config with no rule changes required.
+- **Grafana 13 / React 19 migration** — `@grafana/data`, `@grafana/i18n`, `@grafana/runtime`, `@grafana/schema`,
+  `@grafana/ui`, and `@grafana/e2e-selectors` updated to 13.4.1; `react`/`react-dom` to 19.3.1 with
+  `@types/react` 19.3.4 and `@types/react-dom` 19.3.0; `@grafana/plugin-e2e` 4.2.0 and `@grafana/sign-plugin` 4.0.0.
+  `grafanaDependency` remains `>=12.4.0`: the bundle was verified API-compatible against `@grafana/*@12.4.2` with
+  levitate. Adjusted the jest transformer-registry seed to Grafana 13's lazy `transformation()` factory contract,
+  replaced deprecated `FormEvent` types with `ChangeEvent` in the column editors, and aligned CI Node with `.nvmrc`
+  (24 → 26).
+- **GitHub Actions updated and re-verified** — Bumped every SHA-pinned action to its latest release: checkout v7.0.1,
+  setup-node v7.2.0, cache v6.1.0, upload/download-artifact v7.0.2/v8.0.2, setup-go v7.1.0, pnpm/action-setup v6.1.1,
+  actionlint v2.3.0, zizmor-action v0.9.2, vitest-coverage-report v2.13.2, and the Grafana plugin actions
+  (build-plugin v3.0.0, e2e-version v4.0.1, create-plugin-update v3.0.0, bundle-size v1.1.3, is-compatible v1.1.1,
+  wait-for-grafana v1.0.5, upload-report-artifacts v1.0.3). Verified every pin resolves to its claimed tag via
+  `git ls-remote`; the release workflow now validates the signed package (build-plugin `archive` output) and pins
+  `grafana/plugin-validator-cli:v0.57.9` instead of floating `:latest`; the e2e matrix passes an explicit
+  `grafana-dependency` input; and the remaining workflows use `node-version-file: .nvmrc` instead of hard-coded
+  Node 24.
 
 ## [2.0.2] - 2025-05-29
 

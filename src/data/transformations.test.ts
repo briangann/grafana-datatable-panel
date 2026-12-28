@@ -19,6 +19,10 @@ beforeAll(() => {
     // Registry.setInit rejects duplicates, so keep first occurrence per id.
     const seen = new Set<string>();
     const items: Array<TransformerRegistryItem<any>> = [];
+    // `standardTransformers` is deprecated upstream, but individual transformer infos are not
+    // re-exported from the @grafana/data root in v13, and deep imports into dist internals are
+    // fragile. This seeding mimics what the Grafana runtime does at app startup.
+    // eslint-disable-next-line @typescript-eslint/no-deprecated
     for (const t of Object.values(standardTransformers)) {
       if (seen.has(t.id)) {
         continue;
@@ -27,7 +31,10 @@ beforeAll(() => {
       items.push({
         id: t.id,
         name: (t as { name?: string }).name ?? t.id,
-        transformation: t,
+        // Grafana 13 registry items carry a lazy factory: transformDataFrame
+        // resolves `info.transformation()` (a Promise) rather than reading the
+        // info object directly (the pre-13 shape).
+        transformation: () => Promise.resolve(t),
         editor: () => null,
         imageDark: '',
         imageLight: '',

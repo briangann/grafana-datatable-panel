@@ -1,6 +1,7 @@
 # Example Set 05 — Network Topology
 
-Demonstrates mixed column types (IP address, MAC, port speed), value mappings for port speed, status row coloring, and clickthrough to device management interfaces.
+Demonstrates mixed column types (IP address, MAC, port speed), value mappings for port speed,
+status row coloring, and clickthrough to device management interfaces.
 
 ## What this showcases
 
