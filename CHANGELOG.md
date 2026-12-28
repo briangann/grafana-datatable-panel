@@ -46,6 +46,15 @@ All notable changes to this project will be documented in this file. This projec
   removes the column from the rendered table. The `visible: false` flag was being set internally but never
   propagated to the DataTables column definition.
 
+### Changed
+
+- **Replaced the flaky cellColors timing benchmark with a deterministic equivalence test** — the "single scan
+  faster than two separate scans" assertion compared two single-sample timings and inverted on shared CI
+  runners under coverage instrumentation. `GetColorAndIndexForValue` is now verified against the separate
+  color/index scans across the whole value range (defined and empty threshold lists), and the speed
+  comparison moved to an informational `pnpm bench` script (`scripts/bench/*.bench.ts`, excluded from the
+  jest run, never asserts).
+
 ### Dependencies
 
 - **Updated `.nvmrc` to Node 26** — Local development now targets Node 26 (engines remain `>=24`).

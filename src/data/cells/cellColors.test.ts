@@ -3,7 +3,7 @@ import { ColumnStyleColoring, ColumnStyles, ColumnStyleItemType, FormattedColumn
 
 const metricStyle = (
   colorMode: ColumnStyleColoring | undefined,
-  thresholds: Array<{ value: number; color: string; state: number }>,
+  thresholds: Array<{ value: number; color: string; state: number }>
 ): ColumnStyleItemType =>
   ({
     activeStyle: ColumnStyles.METRIC,
@@ -17,7 +17,7 @@ const metricStyle = (
       ignoreNullValues: true,
       alias: '',
     },
-  } as unknown as ColumnStyleItemType);
+  }) as unknown as ColumnStyleItemType;
 
 const cell = (raw: number | string | null): FormattedColumnValue =>
   ({
@@ -25,7 +25,7 @@ const cell = (raw: number | string | null): FormattedColumnValue =>
     valueFormatted: String(raw),
     valueRounded: null,
     valueRoundedAndFormatted: null,
-  } as FormattedColumnValue);
+  }) as FormattedColumnValue;
 
 describe('GetColorForValue', () => {
   const thresholds = [
@@ -110,30 +110,23 @@ describe('GetColorAndIndexForValue', () => {
     expect(GetColorAndIndexForValue(5, empty)).toEqual({ color: null, colorIndex: 0 });
   });
 
-  describe('performance', () => {
-    it('benchmark: single scan faster than two separate scans', () => {
-      const N = 100_000;
-      const value = 15;
+  it('matches the separate color/index scans across the whole value range', () => {
+    for (let value = -50; value <= 1050; value++) {
+      expect(GetColorAndIndexForValue(value, style)).toEqual({
+        color: GetColorForValue(value, style),
+        colorIndex: GetColorIndexForValue(value, style),
+      });
+    }
+  });
 
-      const t0 = performance.now();
-      for (let i = 0; i < N; i++) {
-        GetColorForValue(value, style);
-        GetColorIndexForValue(value, style);
-      }
-      const original = performance.now() - t0;
-
-      const t1 = performance.now();
-      for (let i = 0; i < N; i++) {
-        GetColorAndIndexForValue(value, style);
-      }
-      const optimized = performance.now() - t1;
-
-      console.log(`GetColorAndIndex benchmark — original: ${original.toFixed(1)}ms  optimized: ${optimized.toFixed(1)}ms  speedup: ${(original / optimized).toFixed(2)}x`);
-      // Guard only when the total time is large enough to be outside JIT variance.
-      if (original > 10) {
-        expect(optimized).toBeLessThan(original);
-      }
-    });
+  it('matches the separate scans when the thresholds array is empty', () => {
+    const empty = metricStyle(ColumnStyleColoring.Cell, []);
+    for (let value = -50; value <= 1050; value++) {
+      expect(GetColorAndIndexForValue(value, empty)).toEqual({
+        color: GetColorForValue(value, empty),
+        colorIndex: GetColorIndexForValue(value, empty),
+      });
+    }
   });
 });
 

@@ -15,6 +15,8 @@ Build, lint, test:
 - `pnpm run lint` / `pnpm run lint:fix` — ESLint (+ Prettier on `:fix`).
 - `pnpm run test` — Jest watch mode (only changed files).
 - `pnpm run test:ci` — full Jest run used in CI (`--passWithNoTests --maxWorkers 4`, coverage on).
+- `pnpm run bench` — informational benchmarks (`scripts/**/*.bench.ts`); excluded from the jest test run
+  and never asserts on timing — correctness belongs in the unit tests.
 - Run a single Jest test file: `pnpm exec jest src/data/columns/columnStyles.test.ts`.
 - Run a single test by name: `pnpm exec jest -t "partial test name"`.
 - `pnpm run spellcheck` — cspell.

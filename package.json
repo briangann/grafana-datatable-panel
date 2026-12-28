@@ -17,6 +17,7 @@
     "playwright:showreport": "npx playwright show-report",
     "test": "jest --watch --onlyChanged",
     "test:ci": "jest --passWithNoTests --maxWorkers 4",
+    "bench": "jest --testMatch '<rootDir>/scripts/**/*.bench.ts' --coverage=false --runInBand",
     "typecheck": "tsc --noEmit",
     "lint": "eslint --cache .",
     "lint:fix": "pnpm run lint --fix && prettier --write --list-different .",
